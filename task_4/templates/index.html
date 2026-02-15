@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sudoku Solver</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            font-family: Arial;
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+        td {
+            border: 1px solid black;
+        }
+
+        input {
+            width: 40px;
+            height: 40px;
+            text-align: center;
+            font-size: 18px;
+            border: none;
+        }
+
+        .box-border {
+            border-right: 3px solid black;
+        }
+
+        .row-border td {
+            border-bottom: 3px solid black;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #f6c23e;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #dda20a;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Sudoku Solver</h1>
+
+{% if message %}
+    <h2 style="color: yellow;">{{ message }}</h2>
+{% endif %}
+
+<form method="POST">
+    <table>
+        {% for i in range(9) %}
+        <tr class="{% if i in [2,5] %}row-border{% endif %}">
+            {% for j in range(9) %}
+            <td class="{% if j in [2,5] %}box-border{% endif %}">
+                <input type="text" maxlength="1" name="cell{{i}}{{j}}"
+                       value="{{ board[i][j] if board[i][j] != 0 else '' }}">
+            </td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+
+    <button type="submit">Solve Sudoku</button>
+</form>
+
+</body>
+</html>
